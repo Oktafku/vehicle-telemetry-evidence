@@ -44,13 +44,26 @@ jobs:
         run: uv run python -m tools.data_generator
 
       - name: Functional & Data Quality Tests
-        run: uv run pytest tests/ -v -m "not performance" --log-cli-level=INFO
+        run: uv run pytest tests/ -v -m "not performance" --log-cli-level=INFO --junitxml=reports/junit.xml
 
       - name: Performance & Scalability Benchmarking
         run: uv run pytest tests/test_performance.py -v -m "performance" --log-cli-level=INFO
 
       - name: Evidence report (VED sample)
         run: uv run telemetry-evidence
+
+      - name: Requirement-traced evidence (Snoutfox)
+        env:
+          SNOUTFOX_REF: v0.0.1
+        run: |
+          mkdir -p packs
+          for p in ai-act cra; do
+            curl -fsSL -o packs/$p.toml https://raw.githubusercontent.com/Oktafku/snoutfox/$SNOUTFOX_REF/packs/$p.toml
+          done
+          uv run python tools/to_snoutfox.py reports/evidence-ved_171108_week.json reports/snoutfox-results.json
+          uv run snoutfox check --requirements requirements/telemetry_requirements.csv \
+            --results reports/snoutfox-results.json --junit reports/junit.xml \
+            --pack packs/ai-act.toml --pack packs/cra.toml --report-dir reports/snoutfox
 
       - name: Upload evidence report
         if: always()
