@@ -38,7 +38,7 @@ log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 [dependency-groups]
 dev = [
     "ruff>=0.15.8",
-    "snoutfox @ git+https://github.com/Oktafku/snoutfox@b775537cf9f72216b5ba72aaf86e4110861d1463",
+    "snoutfox @ git+https://github.com/Oktafku/snoutfox@v0.0.1",
 ]
 
 [tool.ruff]

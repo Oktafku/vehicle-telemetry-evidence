@@ -69,7 +69,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "ruff", specifier = ">=0.15.8" },
-    { name = "snoutfox", git = "https://github.com/Oktafku/snoutfox?rev=b775537cf9f72216b5ba72aaf86e4110861d1463" },
+    { name = "snoutfox", git = "https://github.com/Oktafku/snoutfox?rev=v0.0.1" },
 ]
 
 [[package]]
@@ -665,7 +665,7 @@ wheels = [
 [[package]]
 name = "snoutfox"
 version = "0.0.1"
-source = { git = "https://github.com/Oktafku/snoutfox?rev=b775537cf9f72216b5ba72aaf86e4110861d1463#b775537cf9f72216b5ba72aaf86e4110861d1463" }
+source = { git = "https://github.com/Oktafku/snoutfox?rev=v0.0.1#b775537cf9f72216b5ba72aaf86e4110861d1463" }
 
 [[package]]
 name = "tqdm"
