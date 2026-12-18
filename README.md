@@ -25,6 +25,10 @@ someone else can audit.
 - **Evidence report** ([`src/evidence.py`](src/evidence.py)): JSON and Markdown, with generation time, git commit,
   a hash of the requirements file, both data windows and the quarantine count. Exit code 1 if any requirement
   fails, so CI can gate on it.
+- **Snoutfox step in CI**: [Snoutfox](https://github.com/Oktafku/snoutfox) takes the measured values
+  ([`tools/to_snoutfox.py`](tools/to_snoutfox.py)) and the pytest results (`@pytest.mark.req` in JUnit XML), and
+  maps each requirement to AI Act and CRA clauses (`clauses` and `component` columns in the requirements file). Its
+  report is in the CI artifact under `reports/snoutfox/`. The clause mapping is informative, not legal advice.
 
 ## Findings from the real data
 
