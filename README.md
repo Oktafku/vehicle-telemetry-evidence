@@ -42,7 +42,7 @@ And from the injected faults:
 
 | Fault (`--fault`) | Caught by | Not caught by |
 |---|---|---|
-| `stuck-rpm`: RPM freezes on three long trips | REQ-DQ-06 stuck sensor | Drift (RPM PSI stays at 0.01) |
+| `stuck-rpm`: RPM freezes on one long trip (three are picked, only one has a moving RPM signal) | REQ-DQ-06 stuck sensor | Drift (RPM PSI stays at 0.01) |
 | `speed-mph`: part of the fleet reports mph after an update | REQ-MON-02 per-vehicle speed per RPM | Fleet-level PSI on speed (0.07, under 0.2) |
 | `load-scaled`: absolute load reported × 0.7 | REQ-MON-01 drift on load (PSI 0.73) | The accuracy check: estimator MAE does not move |
 
